@@ -1,65 +1,42 @@
 import Image from "next/image";
-
+import CyberSecurityProducts from "@/components/CyberSecurityProducts";
+import GamingProducts from "@/components/GamingProducts";
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <>
+      <main>
+        <section className="w-full h-120 relative flex items-center font-inter">
+          <img className="absolute inset-0 object-cover bg-no-repeat brightness-30 w-full h-full" src="/binary.jpg" alt="binary code background image" />
+          {/* left */}
+          <div className=" absolute border-[1.5px] border-[#39ad6a] left-14 w-[40%] h-auto bg-black rounded-4xl p-6 ani-load-left">
+            <div className="flex flex-col gap-3">
+              <p className="text-[#54d98b] font-semibold">&lt;DEVTOOLS/&gt;</p>
+              <h2 className="text-white text-[72px] font-extrabold w-[40%]">Code <span className="text-[#39ad6a]">Better</span> </h2>
+              <p className="text-[#979eaa] text-[18px]">Premium hardware for developers, programmers, and tech enthusiasts. Elevate your coding experience.</p>
+              <button className="bg-[#39ad6a] self-start text-[18px] text-black font-bold p-3 px-4.5 rounded-full cursor-pointer transition duration-200 hover:bg-[#31d374] hover:shadow-2xl hover:-translate-y-1 hover:shadow-white flex gap-2">Shop Gear
+                <Image width={22} height={22} src="/arrow.svg" alt="right arrow icon" />
+              </button>
+            </div>
+          </div>
+          {/* right */}
+          <div className="flex flex-col justify-center items-end gap-7 absolute right-15 w-[40%] ani-load-right">
+            <div className="bg-black w-[45%] h-[43%] border-[1.5px] border-[#39ad6a] flex flex-col justify-center gap-3 p-3  rounded-3xl float-card">
+              <h2 className="text-[#39ad6a] text-2xl font-bold">&lt;&gt;</h2>
+              <h3 className="text-white text-[16px]">Dev-First Design</h3>
+              <p className="text-[#979eaa] text-[14px]">Built for long coding sessions</p>
+            </div>
+            <div className="bg-[#39ad6a] text-black p-3 py-8 rounded-3xl">
+              <Image width={30} height={30} src="/delivery.svg" alt="delivery" />
+              <h2 className=" text-[16px] font-bold">Free shipping over $100</h2>
+              <p className=" text-[14px]">On all tech gear</p>
+            </div>
+          </div>
+        </section>
+        <section className="p-5">
+          <CyberSecurityProducts />
+          <GamingProducts />
+        </section>
       </main>
-    </div>
+    </>
   );
 }

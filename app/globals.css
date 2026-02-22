@@ -1,26 +1,193 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+/* TopLoader */
+#nprogress .bar {
+  background: #39ad6a !important;
+  height: 4px !important;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+#nprogress .spinner {
+  display: none !important;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* hide scroll bar  */
+/* global.css or component style */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+  /* Hide scrollbar in Chrome, Safari */
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  /* IE 10+ */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* carousal */
+.swiper-button-next,
+.swiper-button-prev {
+  color: #39ad6a !important;
+}
+
+.swiper-pagination-bullet {
+  background: #39ad6a !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #00ff00 !important;
+}
+
+.float-card {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* font inter */
+
+@theme {
+  --font-inter: "Inter", sans-serif;
+}
+
+/* custom scroll bar */
+::-webkit-scrollbar {
+  width: 12px;
+  /* Scrollbar width */
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1010;
+  /* Dark background for track */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #396a45;
+  /* Dark green thumb */
+  border-radius: 10px;
+  border: 3px solid #0f1010;
+  /* Creates space between thumb and track */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #00FF00;
+  /* Neon green on hover */
+}
+
+/* left side animation */
+@keyframes appearLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-70px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ani-load-left {
+  animation: appearLeft 1.5s ease-out forwards;
+}
+
+/* right side animation */
+@keyframes appearRight {
+  from {
+    opacity: 0;
+    transform: translateX(70px);
+    /* start 50px below */
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    /* final position */
+  }
+}
+
+.ani-load-right {
+  animation: appearRight 1.5s ease-out forwards;
+}
+
+/* avatar animation right*/
+@keyframes rotateRingRight {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.avatar-ring-right {
+  position: absolute;
+  inset: -21px;
+  /* space around avatar */
+  border-radius: 50%;
+  padding: 2px;
+
+
+  /* Repeating dashed pattern */
+  background: repeating-conic-gradient(#22c55e 0deg 6deg,
+      transparent 6deg 10deg);
+
+  /* Cut center out */
+  -webkit-mask: radial-gradient(farthest-side,
+      transparent calc(100% - 1px),
+      black calc(100% - 5px));
+  mask: radial-gradient(farthest-side,
+      transparent calc(100% - 2px),
+      black calc(100% - 2px));
+
+  animation: rotateRingRight 22s linear infinite;
+}
+
+/* avatar animation left*/
+@keyframes rotateRingLeft {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.avatar-ring-left {
+  position: absolute;
+  inset: -12px;
+  /* space around avatar */
+  border-radius: 50%;
+  padding: 2px;
+
+
+  /* Repeating dashed pattern */
+  background: repeating-conic-gradient(#22c55e 0deg 6deg,
+      transparent 6deg 10deg);
+
+  /* Cut center out */
+  -webkit-mask: radial-gradient(farthest-side,
+      transparent calc(100% - 1px),
+      black calc(100% - 5px));
+  mask: radial-gradient(farthest-side,
+      transparent calc(100% - 2px),
+      black calc(100% - 2px));
+
+  animation: rotateRingLeft 22s linear infinite;
 }
