@@ -124,7 +124,7 @@ const page = () => {
     }
     return (
 
-        <main className='font-inter flex bg-black'>
+        <main className='font-inter flex-col lg:flex-row flex bg-black'>
             <ToastContainer
                 position="bottom-right"
                 autoClose={5000}
@@ -138,18 +138,18 @@ const page = () => {
                 theme="dark"
                 transition={Bounce}
             />
-            <section className=' w-[65%] '>
+            <section className=' w-full lg:w-[65%] '>
                 <div className='bg-black p-3 px-6'>
                     <h1 className='text-white text-2xl font-bold my-4'><span className='p-1 px-4 rounded-xl bg-[#14220a] text-[#39ad6a]'>1</span> Shipping Address</h1>
-                    <form className='bg-[#101010] p-5 rounded-2xl border border-[#2a2a2a]'>
-                        <div className='flex items-center gap-4 py-2.5'>
+                    <form className='bg-[#101010] p-0 lg:p-5 rounded-2xl border border-[#2a2a2a]'>
+                        <div className='flex-col lg:flex-row flex lg:items-center gap-4 py-2.5'>
                             <div className='flex flex-col gap-2'>
                                 <label className='text-[#cbd5e1]'>
                                     Full Name
                                 </label>
                                 <input onChange={handleChange} value={form.name || ""} name='name' className='text-white focus:ring-[#39ad6a] focus:outline-none focus:ring-1 outline-[#39ad6a] p-3 rounded-xl bg-[#1a1a1a]' placeholder='Enter Full Name' type="text" />
                             </div>
-                            <div className='flex flex-col gap-2'>
+                            <div className='flex-col flex gap-2'>
 
                                 <label className='text-[#cbd5e1]'>
                                     Email Address
@@ -157,21 +157,21 @@ const page = () => {
                                 <input onChange={handleChange} value={form.email || ""} name='email' className='text-white focus:ring-[#39ad6a] focus:outline-none focus:ring-1 outline-[#39ad6a] p-3 rounded-xl bg-[#1a1a1a]' placeholder='Enter Email Address' type="text" />
                             </div>
                         </div>
-                        <div className='flex flex-col gap-2 py-2.5'>
+                        <div className='flex-col flex gap-2 py-2.5'>
                             <label className='text-[#cbd5e1]'>
                                 Street Address
                             </label>
                             <input onChange={handleChange} value={form.address || ""} name='address' className='text-white focus:ring-[#39ad6a] focus:outline-none focus:ring-1 outline-[#39ad6a] p-3 rounded-xl bg-[#1a1a1a]' placeholder='Enter Street Address' type="text" />
                         </div>
-                        <div className='flex items-center gap-4 py-2.5'>
+                        <div className='flex-col lg:flex-row flex lg:items-center gap-4 py-2.5'>
 
-                            <div className='flex flex-col gap-2 justify-center'>
+                            <div className='flex-col flex gap-2 justify-center'>
                                 <label className='text-[#cbd5e1]'>
                                     City
                                 </label>
-                                <input onChange={handleChange} value={form.city || ""} name='city' className='text-white focus:ring-[#39ad6a] focus:outline-none focus:ring-1 outline-[#39ad6a] p-3 w-auto rounded-xl bg-[#1a1a1a]' placeholder='Enter City' type="text" />
+                                <input onChange={handleChange} value={form.city || ""} name='city' className='text-white focus:ring-[#39ad6a] focus:outline-none focus:ring-1 outline-[#39ad6a] p-3 w-auto lg:w-41 rounded-xl bg-[#1a1a1a]' placeholder='Enter City' type="text" />
                             </div>
-                            <div className='flex flex-col gap-2'>
+                            <div className='flex-col flex gap-2'>
                                 <label className='text-[#cbd5e1]'>
                                     Province
                                 </label>
@@ -189,7 +189,7 @@ const page = () => {
                                     <option value="Sindh">Sindh</option>
                                 </select>
                             </div>
-                            <div className='flex flex-col gap-2'>
+                            <div className='flex-col  flex gap-2'>
                                 <label className='text-[#cbd5e1]'>
                                     Phone Number
                                 </label>
@@ -207,7 +207,7 @@ const page = () => {
                     </div>
                 </div>
             </section>
-            <section className='w-[35%]'>
+            <section className='w-full lg:w-[35%]'>
                 <Link href={'/cart'}>
                     <div className='flex justify-end mx-5 m-2 '>
                         <button className='text-[#39ad6a] flex gap-2 items-center justify-center cursor-pointer'><span><Image width={20} height={20} src="/green-left-arrow.svg" alt="green left side arrow svg" /></span> Back to Cart</button>

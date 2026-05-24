@@ -10,6 +10,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ToastContainer, toast, Bounce } from 'react-toastify'
 import { useSession } from 'next-auth/react'
+import { WhatsappShareButton } from 'react-share'
 import { useState, useEffect } from 'react'
 const ProductDetails = ({ productDetails }) => {
   const { data: session, status } = useSession()
@@ -17,10 +18,7 @@ const ProductDetails = ({ productDetails }) => {
   useEffect(() => {
     setCartProductDetails({ ...productDetails, quantity: 1 })
   }, [productDetails])
-  console.log("cartProductDetails: ", cartProductDetails)
   const [products, setProducts] = useState([])
-  console.log("products", products)
-  console.log("details", productDetails)
   const router = useRouter();
   useEffect(() => {
     const getProducts = async () => {
@@ -94,7 +92,6 @@ const ProductDetails = ({ productDetails }) => {
       });
     }
   }
-
   return (
     <main>
       <ToastContainer
@@ -110,8 +107,8 @@ const ProductDetails = ({ productDetails }) => {
         theme="dark"
         transition={Bounce}
       />
-      <section className='flex my-8 mx-7 justify-between'>
-        <div className='w-[45%] h-150 rounded-2xl  overflow-hidden'>
+      <section className='flex-col lg:flex-row flex my-8 mx-3 lg:mx-7 justify-between'>
+        <div className='w-full lg:w-[50%] h-150 rounded-2xl overflow-hidden'>
           <Swiper
             modules={[Navigation, Pagination]}
             navigation
@@ -140,13 +137,13 @@ const ProductDetails = ({ productDetails }) => {
             )}
           </Swiper>
         </div>
-        <div className=' text-white p-3 px-10 flex flex-col justify-between'>
+        <div className=' text-white p-3 w-full lg:w-[50%] px-5 lg:px-10 flex flex-col justify-between'>
           <ul className='flex flex-col'>
             <li className='font-bold text-6xl'>{cartProductDetails.title}</li>
             <li className='text-2xl font-medium mt-3'>${cartProductDetails.price}.00</li>
-            <li className='text-xl text-[#9d9d9d] mt-5 h-60 overflow-scroll'>{cartProductDetails.description}</li>
+            <li className='text-xl text-[#9d9d9d] mt-5 h-40 overflow-scroll'>{cartProductDetails.description}</li>
             <h3 className='font-semibold my-3'>COLOR</h3>
-            <div className='flex justify-start items-center gap-4'>
+            <div className='flex justify-center lg:justify-start items-center gap-4'>
               <button className='  bg-[#161616]   border border-transparent  hover:border-[#747474]   hover:bg-[#1f1f1f] hover:shadow-[0_0_12px_rgba(116,116,116,0.3)] transition-all duration-300 ease-in-out  p-3 cursor-pointer w-50 rounded-lg'>
                 white
               </button>
@@ -155,7 +152,7 @@ const ProductDetails = ({ productDetails }) => {
               </button>
             </div>
             <h3 className='font-semibold my-3'>STORAGE</h3>
-            <div className='flex justify-start items-center gap-4'>
+            <div className='flex justify-center lg:justify-start items-center gap-4'>
               <button className='  bg-[#161616]   border border-transparent  hover:border-[#747474]   hover:bg-[#1f1f1f] hover:shadow-[0_0_12px_rgba(116,116,116,0.3)] transition-all duration-300 ease-in-out  p-3 cursor-pointer w-50 rounded-lg'>
                 64 Gb
               </button>
@@ -165,45 +162,47 @@ const ProductDetails = ({ productDetails }) => {
             </div>
 
           </ul>
-          <div className='flex gap-10 mt-7 items-center justify-center'>
-            <div className="flex items-center bg-[#1f2a24] rounded-xl border border-[#396a45] p-2 px-3 ">
+          <div className='flex-col md:flex-row flex gap-0 md:gap-7 mt-7 items-center justify-start lg:justify-center'>
+            <div className="flex items-center justify-center bg-[#1f2a24] rounded-xl border border-[#396a45] p-2 px-3 ">
 
               {/* Decrease */}
               <button
                 onClick={() => decrease(cartProductDetails._id)}
-                className="px-4 rounded-md py-2 text-white text-lg hover:bg-[#396a45] transition"
+                className="px-4 rounded-lg py-2 text-white text-lg hover:bg-[#396a45] transition"
               >
                 −
               </button>
 
               {/* Quantity */}
-              <div className="px-4 rounded-md py-2 w-10 flex justify-center text-[#0df246] font-semibold text-lg">
+              <div className="px-4 rounded-lg py-2 w-10 flex justify-center text-[#0df246] font-semibold text-lg">
                 {cartProductDetails.quantity}
               </div>
 
               {/* Increase */}
               <button
                 onClick={() => increase(cartProductDetails._id)}
-                className="px-4 rounded-md py-2 text-white text-lg hover:bg-[#396a45] transition"
+                className="px-4 rounded-lg py-2 text-white text-lg hover:bg-[#396a45] transition"
               >
                 +
               </button>
 
             </div>
-            <button onClick={session ? addToCartBackend : addToCartLocal} className='bg-[#39ad6a] text-xl cursor-pointer py-3 px-6 flex gap-1 items-center justify-center rounded-xl text-black font-bold hover:bg-[#2ea45f] my-8'><span><img src="/black-cart.svg" alt="card icon" /></span>ADD TO CART</button>
-            <div className='p-2 rounded-md border cursor-pointer border-[#262626] hover:bg-[#1a1a1a]'>
-              <Image width={30} height={30} src="/like.svg" alt="heart svg icon" />
-            </div>
-            <div className='p-2 rounded-md border cursor-pointer border-[#262626] hover:bg-[#1a1a1a]'>
-              <Image width={30} height={30} src="/share.svg" alt="share svg icon" />
+            <div className='flex items-center justify-center gap-3'>
+              <button onClick={session ? addToCartBackend : addToCartLocal} className='bg-[#39ad6a] text-lg cursor-pointer py-3 px-6 flex gap-1 items-center justify-center rounded-xl text-black font-bold hover:bg-[#2ea45f] my-8'><span><img src="/black-cart.svg" alt="card icon" /></span>ADD TO CART</button>
+              <div className='p-2 rounded-lg border cursor-pointer border-[#262626] hover:bg-[#1a1a1a]'>
+                <Image width={30} height={30} src="/like.svg" alt="heart svg icon" />
+              </div>
+              <WhatsappShareButton url="http://localhost:3000/" className='p-2 rounded-lg border cursor-pointer border-[#262626] hover:bg-[#1a1a1a]'>
+                <Image width={30} height={30} src="/share.svg" alt="share svg icon" />
+              </WhatsappShareButton>
             </div>
           </div>
         </div>
       </section>
-      <section className='p-4 text-white px-7'>
+      <section className='p-4 text-white px-0 lg:px-7'>
         <h2 className='text-3xl font-bold my-2 mx-7'>You May Also Like</h2>
         <p className='text-[#6c6c6c] text-lg my-2 mx-7'>Curated selections for the modern enthusiast</p>
-        <ul className='flex my-8 m-4 p-4 gap-10 flex-wrap  items-center'>
+        <ul className='flex my-8 m-1 lg:m-4 p-1 lg:p-4 gap-10 flex-wrap items-center justify-center'>
           {products?.length > 0 ? (
             products.map((item) => (
               <Link key={item._id} href={`/productsSlug/${item.slug}`}>

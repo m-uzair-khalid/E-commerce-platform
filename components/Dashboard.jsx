@@ -55,10 +55,10 @@ const Dashboard = () => {
         <div>
             <main className='font-inter bg-black flex min-h-screen'>
                <DashboardNavbar/>
-                <section className='w-[80%] overflow-y-auto h-screen scrollbar-thin scrollbar-thumb-[#39ad6a] scrollbar-track-[#00FF00]'>
-                    <section className='flex w-full h-125  bg-[#0f1010]'>
+                <section className='w-full lg:w-[80%] overflow-y-auto h-screen scrollbar-thin scrollbar-thumb-[#39ad6a] scrollbar-track-[#00FF00]'>
+                    <section className='flex  justify-center w-full h-125  bg-[#0f1010]'>
                         <div className='flex items-center w-[35%] '>
-                            <div className='bg-black text-white border border-gray-600 hover:border hover:border-[#39ad6a] rounded-2xl transition duration-200 ease-in-out mx-10 py-10 w-100 h-auto flex justify-center items-center flex-col cursor-default  hover:shadow-xl hover:shadow-[#39ad6a]/30'>
+                            <div className='bg-black text-white border border-gray-600 hover:border hover:border-[#39ad6a] rounded-2xl transition duration-200 ease-in-out mx-0 lg:mx-10 py-10 w-100 h-auto flex justify-center items-center flex-col cursor-default  hover:shadow-xl hover:shadow-[#39ad6a]/30'>
                                 <div className="w-35 h-35 relative flex mb-6 items-center justify-center">
                                     {/* Animated Ring */}
                                     <div className="avatar-ring-right"></div>
@@ -74,30 +74,29 @@ const Dashboard = () => {
                                 </div>
 
 
-                                <h2 className='text-[30px] font-bold text-center'>{seller?.storeName}</h2>
+                                <h2 className='text-[23px] lg:text-[30px] font-bold text-center'>{seller?.storeName}</h2>
                                 <ul className='flex gap-3'>
                                     <li>{seller?.address}</li>
                                     <li>since 2015</li>
                                 </ul>
                             </div>
                         </div>
-                        <div className='w-[65%] flex justify-center items-center'>
+                        <div className=' w-[65%] hidden lg:flex justify-center items-center'>
                             <div className='w-145 h-97.5 rounded-2xl cursor-default transition duration-200 ease-in-out hover:border hover:border-[#39ad6a]  hover:shadow-xl hover:shadow-[#39ad6a]/30 p-5 flex flex-col gap-3 border border-gray-600 mx-5 '>
                                 <h2 className='text-[#39ad6a] text-4xl font-semibold w-100 '>About seller</h2>
-                                <p className='text-[18px] text-[#888888] mx-7 wrap-break-word'>{seller?.storeDescription}</p>
+                                <p className='text-[18px] text-[#888888] mx-7 wrap-break-word'></p>
 
                             </div>
                         </div>
                     </section>
                     <section className='my-20'>
-                        <div className='flex justify-between m-5 mx-7'>
-                            <h2 className='text-[#39ad6a] text-4xl font-bold'>Your Products</h2>
-                            <Link href={'/UserInfo/products'}>
-
+                        <div className='flex justify-center lg:justify-between m-5 mx-7'>
+                            <h2 className='text-[#39ad6a] text-3xl lg:text-4xl font-bold'>Your Products</h2>
+                            <Link className='lg:block hidden' href={'/UserInfo/products'}>
                                 <button onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} className={`bg-black border-[1.5px] border-[#39ad6a] text-[#39ad6a] text-[16px] p-3 px-4 font-semibold rounded-2xl cursor-pointer transition-all duration-150 ease-in hover:bg-[#39ad6a] hover:text-black flex gap-2 justify-center items-center`}><span><Image className='object-contain' width={25} height={25} src={hover ? "/plus.svg" : "green-add.svg"} alt="add-product icon" /></span>Add new Product</button>
                             </Link>
                         </div>
-                        <ul className='flex my-8 m-4 p-4 gap-10 flex-wrap  items-center'>
+                        <ul className='flex my-8 m-4 p-4 gap-10 flex-wrap justify-center items-center'>
                             {product?.length > 0 ? (
                                 product.map((item) => (
                                     <li

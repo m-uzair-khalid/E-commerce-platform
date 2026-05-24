@@ -40,7 +40,6 @@ const page = () => {
                 type="button" onClick={() => signIn("google")} className="w-60 text-black cursor-pointer rounded-xl bg-white hover:bg-[#e0e0e0] focus:ring-4 focus:outline-none focus:ring-[#0f1419]/50 box-border border border-transparent font-medium leading-5 rounded-base text-sm px-6 py-2.5 text-center inline-flex items-center dark:hover:bg-[#e0e0e0] dark:focus:ring-[#24292F]/55">
                 <svg className="h-6 w-6 mr-2" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink"
                     viewBox="-0.5 0 48 48" version="1.1">
-
                     <g id="Icons" stroke="none" strokeWidth="1" fill="none" fillRule="evenodd">
                         <g id="Color-" transform="translate(-401.000000, -860.000000)">
                             <g id="Google" transform="translate(401.000000, 860.000000)">

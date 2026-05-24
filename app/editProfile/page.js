@@ -21,7 +21,6 @@ const Page = () => {
         const getData = async () => {
             const res = await fetch("/api/seller")
             const data = await res.json();
-            console.log("datatta", data)
             setFormData({
                 storeName: data[0].storeName ?? "",
                 businessType: data[0].businessType ?? "",

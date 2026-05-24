@@ -17,13 +17,13 @@ const DashboardNavbar = () => {
     ];
 
     return (
-        <section className="text-white w-[20%] p-8 h-screen sticky border-r border-[#164221]">
-            <Link href="/">
+        <section className="text-white w-[20%] hidden lg:block p-8 h-screen sticky border-r border-[#164221]">
+            {/* <Link href="/">
                 <div className="flex gap-2">
                     <Image className="object-contain" width={30} height={25} src="/joker1.png" alt="logo" />
                     <h2 className="py-5 text-2xl font-bold">Ajs</h2>
                 </div>
-            </Link>
+            </Link> */}
 
             <ul className="flex flex-col gap-3">
                 {navItems.map((item) => {

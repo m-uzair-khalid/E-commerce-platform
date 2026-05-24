@@ -23,7 +23,6 @@ const ProductSchema = new Schema({
         type: Number,
         default: 0,
     },
-    quantity: { type: Number, required: true },
     images: [String], // array of image URLs
 }, { timestamps: true }
 );

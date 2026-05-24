@@ -3,6 +3,7 @@ import SellerProfile from '@/components/SellerProfile';
 import connectDB from '@/db/connectDB';
 import Seller from '@/models/Seller';
 import Products from '@/models/Products';
+
 import { notFound } from "next/navigation"
 const page = async ({ params }) => {
   const { seller } = await params;

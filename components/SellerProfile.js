@@ -10,7 +10,6 @@ const sellerProfile = ({ sellerDetails, productDetails }) => {
   const router = useRouter();
   const [seller, setSeller] = useState([])
   const [products, setProducts] = useState([])
-  console.log("pr",products.productCategory)
   useEffect(() => {
     if (productDetails) {
       setProducts(productDetails)
